@@ -1,0 +1,183 @@
+body {
+    font-family: 'Google Sans', sans-serif;
+    background-color: #202124;
+    color: #e8eaed;
+    margin: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #e8eaed;
+    font-weight: 500;
+}
+
+#agenda-container {
+    width: 100%;
+    overflow: auto;
+    max-height: 80vh; /* 80% of the viewport height */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 16px 12px; /* Increased padding */
+    text-align: left;
+}
+
+tbody tr {
+    border-bottom: 1px solid #3c4043; /* Subtle horizontal divider */
+    border-radius: 8px;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #282828; /* Alternate row background */
+}
+
+tbody tr:hover {
+    background-color: #333; /* Hover effect */
+}
+
+
+thead th {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: #1a1a1a; /* Darker background for sticky header */
+    border-bottom: 1px solid #5f6368; /* Header bottom border */
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+th:nth-child(2) { background-color: #4285F4; } /* Blue */
+th:nth-child(3) { background-color: #DB4437; } /* Red */
+th:nth-child(4) { background-color: #F4B400; } /* Yellow */
+th:nth-child(5) { background-color: #0F9D58; } /* Green */
+th:nth-child(6) { background-color: #4285F4; } /* Blue */
+th:nth-child(7) { background-color: #DB4437; } /* Red */
+th:nth-child(8) { background-color: #F4B400; } /* Yellow */
+th:nth-child(9) { background-color: #0F9D58; } /* Green */
+th:nth-child(10) { background-color: #4285F4; } /* Blue */
+
+
+.time-slot {
+    font-weight: 500;
+    color: #e8eaed;
+}
+
+.session-card {
+    background-color: #3c4043;
+    padding: 16px 8px;
+    margin-bottom: 10px;
+    border-radius: 8px; /* Added border-radius */
+    cursor: pointer;
+    transition: box-shadow 0.3s;
+}
+
+.session-card:hover {
+    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+}
+
+.session-title {
+    font-weight: 500;
+    margin-bottom: 5px;
+    color: #e8eaed;
+}
+
+.session-speakers {
+    font-size: 0.9em;
+    color: #bdc1c6;
+}
+
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 1; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    overflow: auto; 
+    background-color: rgba(0,0,0,0.8); 
+}
+
+.modal-content {
+    background-color: #2d2e30;
+    margin: 10% auto; 
+    padding: 24px;
+    border: 1px solid #5f6368;
+    border-radius: 8px;
+    width: 60%; 
+    color: #e8eaed;
+}
+
+.close-button {
+    color: #9aa0a6;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: #e8eaed;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+@media screen and (max-width: 768px) {
+    thead {
+        display: none;
+    }
+
+    table, tbody, tr, td {
+        display: block;
+        width: 100%;
+    }
+
+    tr {
+        margin-bottom: 15px;
+        background-color: #202124; /* Darker background for the whole card */
+        border-radius: 8px; /* Added border-radius */
+    }
+
+    td {
+        text-align: left;
+        padding: 0; /* Remove padding from td */
+        position: relative;
+        background-color: transparent; /* Remove background from td */
+        border-bottom: none; /* Remove border from td */
+        overflow: hidden; /* Hide overflowing content */
+    }
+
+    td:first-child {
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
+    }
+    td:last-child {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+        border-bottom: none;
+    }
+
+    td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        display: block;
+        padding: 12px; /* Padding for the label */
+        margin-bottom: 0; /* Remove margin from label */
+        color: #e8eaed;
+        background-color: #202124; /* Background for the label */
+    }
+
+    .session-card {
+        width: 100%;
+        padding: 12px; /* Added padding to session card */
+        background-color: #3c4043; /* Explicit background for session card */
+        margin-bottom: 0;
+        border-radius: 8px; /* Ensure border-radius is applied consistently */
+    }
+}
